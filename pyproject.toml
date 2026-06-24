@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codex-wx-reminder"
+version = "0.1.0"
+description = "Send safe WeCom notifications for local Codex task completion and approval prompts."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "tomlkit>=0.13,<1",
+]
+
+[project.scripts]
+codex-wx-reminder = "codex_wx_reminder.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9,<10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
